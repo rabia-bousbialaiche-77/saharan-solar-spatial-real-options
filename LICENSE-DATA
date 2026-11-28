@@ -1,0 +1,11 @@
+The derived data, results and figures in the folders data/ (grid.gpkg, grid_raw.gpkg),
+output/, figures/ and map/ are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Rabia Bousbia Laiche
+
+Third-party inputs keep their own terms:
+- Natural Earth (places.geojson, roads.geojson): public domain
+- geoBoundaries gbOpen (adm1.geojson, south.geojson): CC BY 4.0
+- PVGIS (European Commission JRC) and NASA POWER values in the grid files: free use with attribution
+- IMF natural gas price series via FRED (gas_eu.csv): see the IMF and FRED terms of use

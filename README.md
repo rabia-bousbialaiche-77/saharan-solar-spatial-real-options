@@ -1,0 +1,75 @@
+# Where and when to build solar in the Algerian Sahara
+
+Code and data for a GIS-based spatial real-options assessment of utility-scale photovoltaic investment in the Algerian Sahara under natural gas price uncertainty.
+
+Author: **Rabia Bousbia Laiche**, Department of Management Sciences, University of El Oued, Algeria. ORCID [0000-0002-0150-4310](https://orcid.org/0000-0002-0150-4310)
+
+Archived version: [https://doi.org/10.5281/zenodo.24631994](https://doi.org/10.5281/zenodo.24631994) (Zenodo, v1.1.0)
+
+## What the pipeline does
+
+1. Builds a 0.5° grid of 725 cells over the ten Saharan wilayas and drops the 56 cells above 1,000 m (669 cells remain).
+2. Attaches PVGIS 5.2 (SARAH2) specific yield, NASA POWER climatology, and Natural Earth access variables to each cell.
+3. Ranks cells with CRITIC-weighted TOPSIS and tests spatial autocorrelation (Moran's I, LISA).
+4. Computes a levelised cost of electricity with a distance-dependent grid connection, and the break-even gas price at 40% fleet efficiency.
+5. Fits a geometric Brownian motion to 321 monthly European gas prices (IMF PNGASEUUSDM, 2000–2026) and values a five-year Bermudan deferral option by least-squares Monte Carlo (20,000 paths, seed 42) to get a trigger gas price for every cell.
+6. Translates the results into investment needs and gas freed for export for the 11.8 GW left in Algeria's 15 GW target for 2035.
+
+## Repository layout
+
+| Folder / file | Content |
+|---|---|
+| `code/s01_grid.py` | Grid construction; PVGIS and NASA POWER queries |
+| `code/s02_access.py` | Distance to settlement and road, population within 150 km |
+| `code/s03_models.py` | CRITIC-TOPSIS, Moran's I and LISA, LCOE, unit-root tests, GBM, LSMC triggers |
+| `code/s04_figures.py` | Figures 1–6 and summary tables |
+| `code/s07_investment.py` | Programme-scale results (Table 11 of the article) |
+| `data/` | Inputs: boundaries (geoBoundaries), places and roads clipped to Algeria (Natural Earth 1:10 m), gas prices (FRED), grid with PVGIS/POWER values |
+| `output/grid_results.csv` | The 669 cells with all criteria and results (also as `.gpkg` and `grid_results_map.geojson`) |
+| `output/summary.json` | Weights, spatial statistics, unit-root tests, GBM parameters, headline figures |
+| `output/investment_15gw.json` | Suitability-based vs resource-based siting of the remaining 11.8 GW |
+| `output/wilaya_summary.geojson`, `output/table_*.csv` | Wilaya and class summaries |
+| `figures/` | Figures 1–6 of the article (300 dpi) |
+| `map/saharan_solar_interactive_map.html` | Standalone interactive map (suitability, LISA, LCOE, trigger price, decision at a chosen gas price). Open it in any browser. |
+
+## Main variables in `output/grid_results.csv`
+
+`lon`, `lat` cell centroid (WGS84); `wilaya`; `E_y` specific yield (kWh/kWp·yr); `GHI` (kWh/m²·day); `T2M` (°C); `WS10M` (m/s); `d_town`, `d_road` (km); `pop150` (thousand); `elev` (m); `CC` TOPSIS closeness coefficient; `class` suitability quintile; `lisa` LISA cluster; `LCOE`, `LCOE_noconn` (USD/kWh); `conn` connection cost (USD/kW); `P_be` static break-even gas price (USD/MMBtu); `P_star` option-adjusted trigger price (USD/MMBtu); `wedge` = `P_star`/`P_be`; `freq_invest` share of months in 2010–2025 with the gas price at or above `P_star`; `NPV0` static NPV at the September 2026 price (USD/kW).
+
+## Reproducing the results
+
+Python 3.13. Install the dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+Then run from the repository root:
+
+```
+python code/s01_grid.py      # queries PVGIS and NASA POWER (slow; grid_raw.gpkg is already provided)
+python code/s02_access.py
+python code/s03_models.py
+python code/s04_figures.py
+python code/s07_investment.py
+```
+
+Paths are relative to the repository root, so no editing is needed. Steps 3–5 run offline from the files in `data/`. Web services were queried on 28 November 2026; a rerun of step 1 may return slightly different values if PVGIS or NASA POWER update their databases.
+
+## Data sources
+
+- PVGIS 5.2, European Commission JRC, SARAH2 radiation database 2005–2020
+- NASA POWER climatology API
+- Natural Earth 1:10 m populated places and roads (public domain)
+- geoBoundaries gbOpen, Algeria ADM1 (CC BY 4.0)
+- IMF Global price of natural gas, EU (PNGASEUUSDM), via FRED, January 2000 to September 2026
+
+## Citation
+
+If you use this code or data, please cite the archived version:
+
+> R. Bousbia Laiche, Code and data for: Where and when to build solar in the Algerian Sahara – a GIS-based spatial real-options assessment of photovoltaic investment under natural gas price uncertainty (Version 1.1.0) [Data set], Zenodo, 2026. https://doi.org/10.5281/zenodo.24631994
+
+## Licence
+
+Code: MIT (see `LICENSE`). Data, results and figures: CC BY 4.0 (see `LICENSE-DATA`).
