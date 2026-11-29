@@ -51,7 +51,7 @@ rd.plot(ax=ax, color="#8c6d46", lw=0.5)
 pl.plot(ax=ax, color=TXT, markersize=6, zorder=5)
 for _, r in south.iterrows():
     c = r.geometry.representative_point()
-    ax.annotate(r.shapeName, (c.x, c.y), fontsize=7, ha="center", color=TXT, zorder=6,
+    ax.annotate(r.shapeName.replace("Ghardaia", "Ghardaïa"), (c.x, c.y), fontsize=7, ha="center", color=TXT, zorder=6,
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.7))
 base(ax, "")
 ax.legend(handles=[Patch(fc="#e3eefb", ec="#666666", label="Study area (ten Saharan wilayas)"),
@@ -63,16 +63,20 @@ ax.legend(handles=[Patch(fc="#e3eefb", ec="#666666", label="Study area (ten Saha
 fig.savefig(F + "fig1_study_area.png", dpi=300, bbox_inches="tight"); plt.close(fig)
 
 # ---- Fig 2 criteria ----
-crit = [("E_y", "(a) C1 PV specific yield (kWh/kWp·yr)", BLUE), ("d_town", "(b) C2 Distance to settlement (km)", ORNG),
-        ("d_road", "(c) C3 Distance to road (km)", ORNG), ("WS10M", "(d) C4 Wind speed at 10 m (m/s)", ORNG),
-        ("pop150", "(e) C5 Population within 150 km (thousand)", BLUE)]
+crit = [("E_y", "(a) C1 PV specific yield (kWh/kWp·yr)", BLUE), ("d_town", "(b) C2 Settlement distance (km, log)", ORNG),
+        ("d_road", "(c) C3 Road distance (km, log)", ORNG), ("WS10M", "(d) C4 Wind speed at 10 m (m/s)", ORNG),
+        ("pop150", "(e) C5 Population within 150 km (10³, log)", BLUE)]
 fig, axs = plt.subplots(2, 3, figsize=(10, 6.4))
+LOGC = {"d_town": [0, 10, 30, 100, 300], "d_road": [0, 3, 10, 30, 100, 250], "pop150": [0, 10, 100, 1000]}
 for ax, (c, t, cm) in zip(axs.flat, crit):
-    v = np.log1p(g[c]) if c == "pop150" else g[c]
+    v = np.log1p(g[c]) if c in LOGC else g[c]          # same ln(1 + x) transform as Table 1
     g.assign(v=v).plot(column="v", ax=ax, cmap=cm, lw=0)
     base(ax, t)
     sm = plt.cm.ScalarMappable(cmap=cm, norm=plt.Normalize(v.min(), v.max()))
-    cbar(fig, ax, sm, "ln(1 + thousand)" if c == "pop150" else "")
+    cb = fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.01); cb.outline.set_visible(False); cb.ax.tick_params(labelsize=7)
+    if c in LOGC:                                        # log-spaced colour scale, ticks labelled in original units
+        tk = [x for x in LOGC[c] if g[c].min() <= x <= g[c].max()]
+        cb.set_ticks(np.log1p(tk)); cb.set_ticklabels([f"{x:,}" for x in tk])
 ax = axs.flat[5]
 w = S["weights"]; names = ["C1 yield", "C2 settlement", "C3 road", "C4 wind", "C5 population"]
 vals = [w[k] for k in ["C1_yield", "C2_town", "C3_road", "C4_wind", "C5_pop"]]
@@ -80,7 +84,7 @@ ax.barh(names[::-1], vals[::-1], color="#257de0", height=0.55)
 for i, v in enumerate(vals[::-1]): ax.text(v + 0.005, i, f"{v:.3f}", va="center", fontsize=7.5, color=TXT)
 ax.set_xlim(0, 0.38); ax.set_title("(f) CRITIC objective weights", loc="left", fontsize=9.5)
 ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(labelsize=7.5)
-fig.tight_layout(); fig.savefig(F + "fig2_criteria.png", dpi=300, bbox_inches="tight"); plt.close(fig)
+fig.tight_layout(w_pad=2.5); fig.savefig(F + "fig2_criteria.png", dpi=300, bbox_inches="tight"); plt.close(fig)
 
 # ---- Fig 3 suitability + LISA ----
 fig, axs = plt.subplots(1, 2, figsize=(10, 4.6))
@@ -108,15 +112,15 @@ fig.tight_layout(); fig.savefig(F + "fig4_lcoe_trigger.png", dpi=300, bbox_inche
 # ---- Fig 5 gas price vs thresholds ----
 gas = pd.read_csv(D + "gas_eu.csv", parse_dates=[0]); gas.columns = ["d", "p"]; gas = gas[gas.d >= "2000-01-01"]
 fig, ax = plt.subplots(figsize=(7.6, 3.6))
-ax.fill_between(gas.d, g.P_star.min(), g.P_star.max(), color="#f9b48d", alpha=0.45, lw=0)
-ax.fill_between(gas.d, g.P_be.min(), g.P_be.max(), color="#9dc8f7", alpha=0.5, lw=0)
-ax.plot(gas.d, gas.p, color=TXT, lw=1.4)
+ax.fill_between(gas.d, g.P_star.min(), g.P_star.max(), color="#f9b48d", alpha=0.45, lw=0,
+                label=f"Option-adjusted trigger price P*: {g.P_star.min():.2f}–{g.P_star.max():.2f}")
+ax.fill_between(gas.d, g.P_be.min(), g.P_be.max(), color="#9dc8f7", alpha=0.5, lw=0,
+                label=f"Static break-even price: {g.P_be.min():.2f}–{g.P_be.max():.2f}")
+ax.plot(gas.d, gas.p, color=TXT, lw=1.4, label="Monthly gas price")
+ax.plot(gas.d.iloc[-1], gas.p.iloc[-1], "o", color=TXT, ms=4, label=f"September 2026: {S['P0']:.2f}")
 ax.set_ylabel("USD/MMBtu", color=SUB); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
 ax.set_ylim(0, 72)
-ax.text(gas.d.iloc[8], (g.P_star.min() + g.P_star.max()) / 2, f"Trigger price P*: {g.P_star.min():.1f}–{g.P_star.max():.1f}", fontsize=7.5, va="center", color="#7f300a")
-ax.text(gas.d.iloc[8], (g.P_be.min() + g.P_be.max()) / 2 - 0.6, f"Static break-even: {g.P_be.min():.1f}–{g.P_be.max():.1f}", fontsize=7.5, va="center", color="#0e3d7e")
-ax.annotate(f"Sep 2026: {S['P0']:.1f}", (gas.d.iloc[-1], gas.p.iloc[-1]), xytext=(-95, -40), textcoords="offset points",
-            fontsize=7.5, arrowprops=dict(arrowstyle="-", color=SUB, lw=0.6))
+ax.legend(loc="upper left", fontsize=7.5, frameon=False, title="USD/MMBtu", title_fontsize=7.5, alignment="left")
 ax.set_title("European natural gas price (IMF via FRED, monthly) against cell-level thresholds", loc="left", fontsize=9)
 fig.tight_layout(); fig.savefig(F + "fig5_gas_thresholds.png", dpi=300, bbox_inches="tight"); plt.close(fig)
 
@@ -131,7 +135,7 @@ for k, (nm, col) in lab.items():
     ax.plot(c["P"], c["npv"], color=col, lw=1, ls="--")
     ax.axvline(c["pstar"], color=col, lw=0.6, ls=":")
 ax.axhline(0, color=SUB, lw=0.6)
-ax.set_xlabel("Current gas price (USD/MMBtu)", color=SUB); ax.set_ylabel("Value per MMBtu of annual saving (USD)", color=SUB)
+ax.set_xlabel("Current gas price (USD/MMBtu)", color=SUB); ax.set_ylabel("Value per MMBtu of first-year gas saving (USD)", color=SUB)
 ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
 ax.legend(fontsize=7, frameon=False, loc="lower right", title="solid: expanded NPV | dashed: static NPV | dotted: P*", title_fontsize=7)
 fig.tight_layout(); fig.savefig(F + "fig6_option_curves.png", dpi=300, bbox_inches="tight"); plt.close(fig)

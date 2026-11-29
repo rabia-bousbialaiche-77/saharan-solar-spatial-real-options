@@ -24,10 +24,12 @@ Archived version: [https://doi.org/10.5281/zenodo.24631994](https://doi.org/10.5
 | `code/s03_models.py` | CRITIC-TOPSIS, Moran's I and LISA, LCOE, unit-root tests, GBM, LSMC triggers |
 | `code/s04_figures.py` | Figures 1–6 and summary tables |
 | `code/s07_investment.py` | Programme-scale results (Table 11 of the article) |
+| `code/s08_robustness.py` | Robustness checks of the revised article: LISA with FDR control, weights without the log transform, equal-weight and irradiation-led benchmarks, suitability–trigger coupling, volatility without 2021–2023, mean-reverting LSMC triggers, real-price check |
 | `data/` | Inputs: boundaries (geoBoundaries), places and roads clipped to Algeria (Natural Earth 1:10 m), gas prices (FRED), grid with PVGIS/POWER values |
 | `output/grid_results.csv` | The 669 cells with all criteria and results (also as `.gpkg` and `grid_results_map.geojson`) |
 | `output/summary.json` | Weights, spatial statistics, unit-root tests, GBM parameters, headline figures |
 | `output/investment_15gw.json` | Suitability-based vs resource-based siting of the remaining 11.8 GW |
+| `output/robustness.json` | Results of `s08_robustness.py` |
 | `output/wilaya_summary.geojson`, `output/table_*.csv` | Wilaya and class summaries |
 | `figures/` | Figures 1–6 of the article (300 dpi) |
 | `map/saharan_solar_interactive_map.html` | Standalone interactive map (suitability, LISA, LCOE, trigger price, decision at a chosen gas price). Open it in any browser. |
@@ -52,9 +54,10 @@ python code/s02_access.py
 python code/s03_models.py
 python code/s04_figures.py
 python code/s07_investment.py
+python code/s08_robustness.py   # downloads US CPI from FRED for the real-price check
 ```
 
-Paths are relative to the repository root, so no editing is needed. Steps 3–5 run offline from the files in `data/`. Web services were queried on 28 November 2026; a rerun of step 1 may return slightly different values if PVGIS or NASA POWER update their databases.
+Paths are relative to the repository root, so no editing is needed. Steps 3–5 run offline, and step 6 needs the network only for its real-price check from the files in `data/`. Web services were queried on 28 November 2026; a rerun of step 1 may return slightly different values if PVGIS or NASA POWER update their databases.
 
 ## Data sources
 

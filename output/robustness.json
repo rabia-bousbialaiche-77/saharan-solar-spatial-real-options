@@ -1,0 +1,131 @@
+{
+ "min_neighbours": 2,
+ "islands": 0,
+ "lisa_p05": {
+  "HH": 157,
+  "LH": 1,
+  "LL": 220,
+  "HL": 1
+ },
+ "lisa_p01": {
+  "HH": 115,
+  "LH": 0,
+  "LL": 124,
+  "HL": 0
+ },
+ "lisa_fdr05": {
+  "HH": 136,
+  "LH": 1,
+  "LL": 186,
+  "HL": 0
+ },
+ "no_log": {
+  "weights": [
+   0.177,
+   0.275,
+   0.236,
+   0.206,
+   0.107
+  ],
+  "rho_with_CC": 0.9224044114434942,
+  "top_overlap_CC": 0.7761194029850746
+ },
+ "equal": {
+  "rho_with_CC": 0.9795095439266703,
+  "top_overlap_CC": 0.8208955223880597,
+  "rho_with_yield": -0.10808302210659429,
+  "top_overlap_yield": 0.014925373134328358,
+  "inv_bn": 9.427281228674154
+ },
+ "irradiation_led": {
+  "rho_with_CC": 0.8831218761860524,
+  "top_overlap_CC": 0.6119402985074627,
+  "rho_with_yield": 0.21033309960956986,
+  "top_overlap_yield": 0.08955223880597014,
+  "inv_bn": 9.525099657058085
+ },
+ "drop_C2": {
+  "rho_with_Pstar": -0.7459825012313904
+ },
+ "drop_C2_C5": {
+  "rho_with_Pstar": -0.2540790582679097
+ },
+ "NPV_med_range": [
+  -116.73980748438134,
+  796.4745967721788
+ ],
+ "sigma_all": 0.46321276978640685,
+ "sigma_excl_2021_23": 0.33842899641094715,
+ "ar1": {
+  "b": 0.9803287326517724,
+  "se": 0.011822492196307202,
+  "kappa": 0.23840786500841368,
+  "half_life": 2.9074006452575856,
+  "long_run_price": 10.451489605752,
+  "sigma_ou": 0.4665302928251343
+ },
+ "gbm_full": {
+  "min": {
+   "P_star": 9.754258917335102,
+   "invest_now_at_P0": true
+  },
+  "median": {
+   "P_star": 14.257874783257938,
+   "invest_now_at_P0": true
+  },
+  "max": {
+   "P_star": 20.86297074358992,
+   "invest_now_at_P0": true
+  }
+ },
+ "gbm_excl_2021_23": {
+  "min": {
+   "P_star": 8.109517335689143,
+   "invest_now_at_P0": true
+  },
+  "median": {
+   "P_star": 11.853743447329387,
+   "invest_now_at_P0": true
+  },
+  "max": {
+   "P_star": 17.341725983298353,
+   "invest_now_at_P0": true
+  }
+ },
+ "ou_estimated": {
+  "min": {
+   "P_star": 5.31550639727102,
+   "invest_now_at_P0": true
+  },
+  "median": {
+   "P_star": 7.786934289326071,
+   "invest_now_at_P0": true
+  },
+  "max": {
+   "P_star": 12.074761566871214,
+   "invest_now_at_P0": true
+  }
+ },
+ "ou_half_life_2y": {
+  "min": {
+   "P_star": 4.560004646575426,
+   "invest_now_at_P0": true
+  },
+  "median": {
+   "P_star": 7.014976607621904,
+   "invest_now_at_P0": true
+  },
+  "max": {
+   "P_star": 11.646472113788695,
+   "invest_now_at_P0": true
+  }
+ },
+ "real": {
+  "sigma": 0.4617762893036929,
+  "adf_p": 0.12870167939677657,
+  "share_months_range": [
+   0.08333333333333333,
+   0.640625
+  ]
+ }
+}
