@@ -56,6 +56,12 @@ for nm, w in [("equal", np.ones(5) / 5), ("irradiation_led", [0.40, 0.15, 0.15, 
     idx = list(topset(c))
     out[nm] = dict(rho_with_CC=stats.spearmanr(g.CC, c)[0], top_overlap_CC=ov(g.CC, c), rho_with_yield=stats.spearmanr(c, g.E_y)[0],
                    top_overlap_yield=ov(c, g.E_y), inv_bn=Q * (I0 + cL * g.d_town.iloc[idx].mean()) / 1e9)
+# Shannon entropy weights (conflict-agnostic objective benchmark)
+X = base.values; Zn = np.where(ben, (X - X.min(0)) / (X.max(0) - X.min(0)), (X.max(0) - X) / (X.max(0) - X.min(0))) + 1e-9
+Pm = Zn / Zn.sum(0); E = -(Pm * np.log(Pm)).sum(0) / np.log(len(Zn)); we = (1 - E) / (1 - E).sum()
+ce, _ = topsis(base, ben, we)
+out["entropy"] = dict(weights=we.round(3).tolist(), rho_with_CC=stats.spearmanr(g.CC, ce)[0], top_overlap_CC=ov(g.CC, ce),
+                      rho_with_yield=stats.spearmanr(ce, g.E_y)[0], top_overlap_yield=ov(ce, g.E_y))
 for drop in (["C2"], ["C2", "C5"]):
     keep = [k for k in base.columns if k not in drop]
     c, _ = topsis(base[keep], np.array([k in ("C1", "C5") for k in keep]))

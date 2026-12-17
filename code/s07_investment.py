@@ -24,6 +24,7 @@ def implications(sub, rule):
 
 k = int(round(0.1 * len(g)))
 out = [implications(g.nlargest(k, "CC"), "Suitability top decile"),
-       implications(g.nlargest(k, "E_y"), "Resource top decile")]
+       implications(g.nlargest(k, "E_y"), "Resource top decile"),
+       implications(g.nsmallest(k, "LCOE"), "Lowest-LCOE decile")]
 json.dump(out, open(O + "investment_15gw.json", "w"), indent=1, default=float)
 print(pd.DataFrame(out).round(3).T)

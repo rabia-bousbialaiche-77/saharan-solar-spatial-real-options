@@ -26,12 +26,35 @@ rd = gpd.clip(rd, adm.union_all())
 S = json.load(open(O + "summary.json"))
 
 
-def base(ax, title):
+def map_furniture(ax, labels=True, furniture=True):
+    """Graticule labels, scale bar (true at 27°N) and north arrow."""
+    from matplotlib.ticker import FuncFormatter
+    if labels:
+        ax.set_xticks([-5, 0, 5, 10]); ax.set_yticks([20, 25, 30, 35])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{abs(v):.0f}°{'E' if v > 0 else ('W' if v < 0 else '')}"))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}°N"))
+        ax.tick_params(labelsize=6.5, length=2, color="#999999", labelcolor=SUB)
+        for sp in ax.spines.values(): sp.set_visible(True); sp.set_color("#999999"); sp.set_linewidth(0.5)
+        ax.grid(True, color="#d9d9d9", lw=0.3, ls=":"); ax.set_axisbelow(True)
+    if furniture:
+        km_deg = 111.32 * np.cos(np.radians(27.0))
+        x0, y0, h = -8.6, 36.0, 0.22
+        for i, c in enumerate(["#191919", "white"]):
+            ax.add_patch(plt.Rectangle((x0 + i * 250 / km_deg, y0), 250 / km_deg, h, fc=c, ec="#191919", lw=0.5, zorder=8))
+        for d in (0, 250, 500):
+            ax.text(x0 + d / km_deg, y0 + h + 0.12, f"{d}", ha="center", va="bottom", fontsize=6.5, color=TXT, zorder=8)
+        ax.text(x0 + 500 / km_deg + 0.15, y0 + h / 2, "km", ha="left", va="center", fontsize=6.5, color=TXT, zorder=8)
+        ax.annotate("N", xy=(11.6, 36.9), xytext=(11.6, 35.4), ha="center", va="center", fontsize=8, fontweight="bold",
+                    color=TXT, zorder=8, arrowprops=dict(arrowstyle="-|>", color=TXT, lw=1.0, shrinkA=6, shrinkB=0))
+
+
+def base(ax, title, labels=True, furniture=True):
     adm.boundary.plot(ax=ax, color="#bdbdbd", lw=0.3)
     south.boundary.plot(ax=ax, color="#666666", lw=0.6)
     ax.set_xlim(-9, 12.3); ax.set_ylim(18.7, 37.3); ax.set_aspect("equal")
     ax.set_xticks([]); ax.set_yticks([]); ax.set_xlabel(""); ax.set_ylabel("")
     for sp in ax.spines.values(): sp.set_visible(False)
+    map_furniture(ax, labels=labels, furniture=furniture)
     ax.set_title(title, loc="left", fontsize=9.5, color=TXT)
 
 
@@ -71,7 +94,7 @@ LOGC = {"d_town": [0, 10, 30, 100, 300], "d_road": [0, 3, 10, 30, 100, 250], "po
 for ax, (c, t, cm) in zip(axs.flat, crit):
     v = np.log1p(g[c]) if c in LOGC else g[c]          # same ln(1 + x) transform as Table 1
     g.assign(v=v).plot(column="v", ax=ax, cmap=cm, lw=0)
-    base(ax, t)
+    base(ax, t, labels=False, furniture=(c == "E_y"))
     sm = plt.cm.ScalarMappable(cmap=cm, norm=plt.Normalize(v.min(), v.max()))
     cb = fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.01); cb.outline.set_visible(False); cb.ax.tick_params(labelsize=7)
     if c in LOGC:                                        # log-spaced colour scale, ticks labelled in original units

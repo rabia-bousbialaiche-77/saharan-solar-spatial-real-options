@@ -1,0 +1,110 @@
+{
+ "Baseline": {
+  "share_H2": 0.9730941704035875,
+  "pstar_min": 9.754804097106325,
+  "pstar_max": 20.86007576147877,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 2.0423099608974065
+ },
+ "Thermal efficiency 50%": {
+  "share_H2": 0.6576980568011959,
+  "pstar_min": 12.193505121382906,
+  "pstar_max": 26.075094701848467,
+  "share_now": 0.9970104633781763,
+  "share_median": 0.0,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 2.0423099608974065
+ },
+ "Thermal efficiency 55%": {
+  "share_H2": 0.4872944693572496,
+  "pstar_min": 13.412855633521195,
+  "pstar_max": 28.68260417203331,
+  "share_now": 0.9417040358744395,
+  "share_median": 0.0,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 2.0423099608974065
+ },
+ "Export netback deduction USD 2/MMBtu": {
+  "share_H2": 0.6337817638266069,
+  "pstar_min": 13.839424018901138,
+  "pstar_max": 24.944695683273586,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 2.0423099608974065
+ },
+ "Real discount rate 6%": {
+  "share_H2": 1.0,
+  "pstar_min": 9.151779928900297,
+  "pstar_max": 19.307843822560574,
+  "share_now": 1.0,
+  "share_median": 0.007473841554559043,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 2.2265022170116366
+ },
+ "Real discount rate 10%": {
+  "share_H2": 0.7847533632286996,
+  "pstar_min": 10.465982688225711,
+  "pstar_max": 22.619239998526563,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 1.9082675739748118
+ },
+ "Line cost \u221250%": {
+  "share_H2": 1.0,
+  "pstar_min": 9.718338000068517,
+  "pstar_max": 15.346272626008986,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 1.7207298871431114,
+  "wedge": 2.0423099608974065
+ },
+ "Line cost +50%": {
+  "share_H2": 0.7174887892376681,
+  "pstar_min": 9.791270194144134,
+  "pstar_max": 26.37387889694857,
+  "share_now": 0.9970104633781763,
+  "share_median": 0.0,
+  "gap_bn": 5.162189661429338,
+  "wedge": 2.0423099608974065
+ },
+ "Capital cost USD 867/kW (first-phase calibration)": {
+  "share_H2": 0.8370702541106129,
+  "pstar_min": 11.896811466432185,
+  "pstar_max": 23.03540118597792,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 3.441459774286221,
+  "wedge": 2.0423099608974065
+ },
+ "Distance to mapped network (GridFinder, OSM lines)": {
+  "share_H2": 0.8325859491778774,
+  "pstar_min": 9.63403516166351,
+  "pstar_max": 26.0179207949963,
+  "share_now": 0.9985052316890882,
+  "share_median": 0.0,
+  "gap_bn": 6.252919992361452,
+  "wedge": 2.0423099608974065
+ },
+ "Distance to full network (GridFinder, mapped and predicted)": {
+  "share_H2": 0.9521674140508222,
+  "pstar_min": 9.63403516166351,
+  "pstar_max": 23.831265732064974,
+  "share_now": 1.0,
+  "share_median": 0.0,
+  "gap_bn": 3.8070749151236747,
+  "wedge": 2.0423099608974065
+ },
+ "Volatility without 2021\u20132023": {
+  "share_H2": 0.9730941704035875,
+  "pstar_min": 8.110256363636568,
+  "pstar_max": 17.343307000974015,
+  "share_now": 1.0,
+  "share_median": 0.09865470852017937,
+  "gap_bn": 3.4414597742862227,
+  "wedge": 1.698
+ }
+}
