@@ -6,9 +6,9 @@ authors:
     given-names: "Rabia"
     orcid: "https://orcid.org/0000-0002-0150-4310"
     affiliation: "University of El Oued, Algeria"
-version: "1.1.0"
-doi: "10.5281/zenodo.24631994"
-date-released: "2026-11-28"
+version: "1.2.0"
+doi: "10.5281/zenodo.25349370"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/rabia-bousbialaiche-77/saharan-solar-spatial-real-options"
 keywords:

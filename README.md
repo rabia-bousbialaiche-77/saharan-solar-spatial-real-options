@@ -4,7 +4,7 @@ Code and data for a GIS-based spatial real-options assessment of utility-scale p
 
 Author: **Rabia Bousbia Laiche**, Department of Management Sciences, University of El Oued, Algeria. ORCID [0000-0002-0150-4310](https://orcid.org/0000-0002-0150-4310)
 
-Archived version: [https://doi.org/10.5281/zenodo.24631994](https://doi.org/10.5281/zenodo.24631994) (Zenodo, v1.1.0)
+Archived version: [https://doi.org/10.5281/zenodo.25349370](https://doi.org/10.5281/zenodo.25349370) (Zenodo, v1.2.0)
 
 ## What the pipeline does
 
@@ -80,7 +80,7 @@ Paths are relative to the repository root, so no editing is needed. Steps 3–5 
 
 If you use this code or data, please cite the archived version:
 
-> R. Bousbia Laiche, Code and data for: Where and when to build solar in the Algerian Sahara – a GIS-based spatial real-options assessment of photovoltaic investment under natural gas price uncertainty (Version 1.1.0) [Data set], Zenodo, 2026. https://doi.org/10.5281/zenodo.24631994
+> R. Bousbia Laiche, Code and data for: Where and when to build solar in the Algerian Sahara – a GIS-based spatial real-options assessment of photovoltaic investment under natural gas price uncertainty (Version 1.2.0) [Data set], Zenodo, 2026. https://doi.org/10.5281/zenodo.25349370
 
 ## Licence
 
