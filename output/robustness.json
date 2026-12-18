@@ -2,21 +2,21 @@
  "min_neighbours": 2,
  "islands": 0,
  "lisa_p05": {
-  "HH": 157,
+  "HH": 159,
   "LH": 1,
   "LL": 220,
   "HL": 1
  },
  "lisa_p01": {
-  "HH": 115,
+  "HH": 121,
   "LH": 0,
-  "LL": 124,
+  "LL": 122,
   "HL": 0
  },
- "lisa_fdr05": {
-  "HH": 136,
-  "LH": 1,
-  "LL": 186,
+ "lisa_holm05": {
+  "HH": 51,
+  "LH": 0,
+  "LL": 45,
   "HL": 0
  },
  "no_log": {

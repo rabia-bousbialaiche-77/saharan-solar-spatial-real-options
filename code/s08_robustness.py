@@ -1,6 +1,6 @@
 """Step 8: robustness checks reported in the revised manuscript.
 
-LISA with 9,999 permutations and false-discovery-rate control; CRITIC weights without the
+LISA with 99,999 permutations and Holm familywise correction; CRITIC weights without the
 log transform; equal-weight and irradiation-led TOPSIS benchmarks; coupling between suitability
 and trigger price through settlement distance; static NPV at the median price; volatility without
 2021-2023; LSMC triggers under a mean-reverting (Ornstein-Uhlenbeck) log price; real-price check.
@@ -23,10 +23,10 @@ out = {}
 
 # ---- LISA robustness
 W = libpysal.weights.Queen.from_dataframe(g, use_index=False, silence_warnings=True); W.transform = "r"
-lisa = esda.Moran_Local(g.CC.values, W, permutations=9999, seed=42)
-rej = multipletests(lisa.p_sim, alpha=0.05, method="fdr_bh")[0]
+lisa = esda.Moran_Local(g.CC.values, W, permutations=99999, seed=42)
+rej = multipletests(lisa.p_sim, alpha=0.05, method="holm")[0]
 out["min_neighbours"] = int(min(W.cardinalities.values())); out["islands"] = len(W.islands)
-for name, mask in [("p05", lisa.p_sim < 0.05), ("p01", lisa.p_sim < 0.01), ("fdr05", rej)]:
+for name, mask in [("p05", lisa.p_sim < 0.05), ("p01", lisa.p_sim < 0.01), ("holm05", rej)]:
     q = lisa.q[mask]
     out[f"lisa_{name}"] = {"HH": int((q == 1).sum()), "LH": int((q == 2).sum()), "LL": int((q == 3).sum()), "HL": int((q == 4).sum())}
 
