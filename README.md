@@ -24,7 +24,7 @@ Archived version: [https://doi.org/10.5281/zenodo.25349370](https://doi.org/10.5
 | `code/s03_models.py` | CRITIC-TOPSIS, Moran's I and LISA, LCOE, unit-root tests, GBM, LSMC triggers |
 | `code/s04_figures.py` | Figures 1–6 and summary tables |
 | `code/s07_investment.py` | Programme-scale results (Table 11 of the article) |
-| `code/s08_robustness.py` | Robustness checks of the revised article: LISA with FDR control, weights without the log transform, equal-weight and irradiation-led benchmarks, suitability–trigger coupling, volatility without 2021–2023, mean-reverting LSMC triggers, real-price check |
+| `code/s08_robustness.py` | Robustness checks of the revised article: LISA with Holm correction (99,999 permutations), weights without the log transform, equal-weight and irradiation-led benchmarks, suitability–trigger coupling, volatility without 2021–2023, mean-reverting LSMC triggers, real-price check |
 | `code/s09_extra_figures.py` | Additional figures: suitability against yield, cost and trigger by quintile, siting rules map |
 | `code/s10_grid_distance.py` | Connection distance to the GridFinder power network (Arderne et al., 2020) instead of the nearest settlement |
 | `code/s11_sensitivity.py` | Compact robustness table (Table 13): thermal efficiency, export netback, discount rate, line cost, capital cost, network distance, volatility |
